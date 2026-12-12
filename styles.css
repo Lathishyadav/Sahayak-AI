@@ -1,0 +1,358 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #080e1a;
+  color: #e6edf7;
+  font-optical-sizing: auto;
+  --surface: rgba(15, 24, 40, 0.84);
+  --surface-raised: rgba(19, 30, 49, 0.92);
+  --border: rgba(148, 163, 184, 0.14);
+  --accent: #60a5fa;
+  --accent-bright: #818cf8;
+}
+
+* {
+  scrollbar-color: #3b4b63 #101a2a;
+  scrollbar-width: thin;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #080e1a;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.8);
+  outline-offset: 2px;
+}
+
+input:not([type="file"]),
+textarea,
+select {
+  color-scheme: dark;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% -15%, rgba(59, 130, 246, 0.11), transparent 40%),
+    radial-gradient(ellipse at 20% 110%, rgba(99, 102, 241, 0.09), transparent 45%),
+    #080e1a;
+  color: #e6edf7;
+}
+
+.app-shell::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.11) 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+  content: "";
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.app-shell > header {
+  min-height: 4.25rem;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  border-color: var(--border);
+  background: rgba(10, 17, 29, 0.78);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(18px);
+}
+
+.app-shell > header h1 {
+  letter-spacing: -0.035em;
+}
+
+.app-shell > header button,
+.app-shell nav button,
+.app-shell main button,
+.app-shell > .flex > div.flex-shrink-0 > button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.app-shell > header button:hover,
+.app-shell nav button:hover,
+.app-shell main button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.app-shell > header button {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.app-shell > header button:active,
+.app-shell main button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.app-shell > .flex {
+  min-height: 0;
+}
+
+.app-shell > .flex > aside {
+  width: 16rem;
+  padding: 1.25rem 0.9rem;
+  border-right: 1px solid var(--border);
+  background: rgba(10, 17, 29, 0.68);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell > .flex > aside h1 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.045em;
+  background: linear-gradient(110deg, #f8fafc 10%, #93c5fd 58%, #a5b4fc);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-shell > .flex > aside h2 {
+  margin-bottom: 1.5rem;
+  color: #71819a;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.app-shell nav button {
+  min-height: 2.85rem;
+  border: 1px solid transparent;
+  color: #9aa9bd;
+}
+
+.app-shell nav button[class*="bg-blue-600"] {
+  border-color: rgba(96, 165, 250, 0.24);
+  background: linear-gradient(110deg, rgba(37, 99, 235, 0.3), rgba(79, 70, 229, 0.18));
+  box-shadow: inset 3px 0 #60a5fa, 0 8px 24px rgba(37, 99, 235, 0.12);
+}
+
+.app-shell nav button:not([class*="bg-blue-600"]):hover {
+  border-color: var(--border);
+  background: rgba(148, 163, 184, 0.07);
+  color: #eef4ff;
+}
+
+.app-shell > .flex > div.flex-1 {
+  min-width: 0;
+  background: transparent;
+}
+
+.app-shell main {
+  background: transparent;
+  scrollbar-gutter: stable;
+}
+
+.app-shell main > div {
+  animation: content-enter 360ms ease both;
+}
+
+.app-shell main > div > div > div.bg-gray-800,
+.app-shell main > div > div > div[aria-live="polite"] {
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, rgba(18, 29, 47, 0.94), rgba(12, 21, 36, 0.9));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(14px);
+}
+
+.app-shell main label {
+  letter-spacing: -0.01em;
+}
+
+.app-shell main textarea,
+.app-shell main input:not([type="file"]),
+.app-shell main select {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(6, 12, 22, 0.58);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.app-shell main textarea {
+  min-height: 12rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.app-shell main textarea:focus,
+.app-shell main input:not([type="file"]):focus,
+.app-shell main select:focus {
+  border-color: rgba(96, 165, 250, 0.65);
+  background: rgba(6, 12, 22, 0.8);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.app-shell main button[class*="bg-blue-600"] {
+  border: 1px solid rgba(147, 197, 253, 0.26);
+  background: linear-gradient(110deg, #2563eb, #4f46e5);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.24);
+}
+
+.app-shell main button[class*="bg-blue-600"]:hover {
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.34);
+}
+
+.app-shell .prose {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  line-height: 1.75;
+}
+
+.app-shell > .flex > div.flex-shrink-0 > div.bg-gray-800 {
+  border-color: var(--border);
+  background: rgba(10, 17, 29, 0.82);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell > .flex > div.flex-shrink-0 > button {
+  border: 1px solid var(--border);
+  border-right: 0;
+  background: rgba(19, 30, 49, 0.92);
+}
+
+.app-shell > .flex > div.flex-shrink-0 > button:hover {
+  color: white;
+  background: #1d2b42;
+}
+
+.app-shell [role="menu"] {
+  z-index: 20;
+  border: 1px solid var(--border);
+  background: rgba(19, 30, 49, 0.98);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(18px);
+}
+
+.min-h-screen.bg-gray-900 {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.14), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(99, 102, 241, 0.1), transparent 45%),
+    #080e1a;
+}
+
+.min-h-screen.bg-gray-900 > .max-w-md > .bg-gray-800 {
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, rgba(18, 29, 47, 0.96), rgba(12, 21, 36, 0.94));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(16px);
+}
+
+@keyframes content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .app-shell > header {
+    min-height: 3.75rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .app-shell > .flex > aside {
+    width: 4.5rem;
+    padding: 0.75rem 0.4rem;
+  }
+
+  .app-shell nav button {
+    min-height: 2.75rem;
+    padding: 0.65rem 0.4rem;
+  }
+
+  .app-shell main {
+    padding: 1.15rem;
+  }
+
+  .app-shell main > div > div > div.bg-gray-800,
+  .app-shell main > div > div > div[aria-live="polite"] {
+    padding: 1.1rem;
+  }
+
+  .app-shell > .flex > div.flex-shrink-0 > div.bg-gray-800.w-full {
+    width: min(72vw, 18rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell > header {
+    padding-inline: 0.65rem;
+  }
+
+  .app-shell > header > div {
+    gap: 0.45rem;
+  }
+
+  .app-shell > header > div:first-child {
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .app-shell > header h1 {
+    overflow: hidden;
+    font-size: 0.95rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-shell > header button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .app-shell > header button:last-child {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .app-shell main {
+    padding: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
